@@ -1,0 +1,432 @@
+He eliminado todas las referencias en corchetes para que el texto quede completamente limpio y profesional. Además, he agregado una nueva sección con un **formulario de contacto interactivo** al final de la página, con un diseño que encaja perfectamente con el resto del CV.
+
+Aquí tienes el código HTML completo y actualizado:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ezequiel Martínez - CV Interactivo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #b21f1f;
+            --accent: #fdbb2d;
+            --bg: #f4f7f9;
+            --text: #333;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(26, 42, 108, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        /* --- HEADER --- */
+        header {
+            height: 60vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+
+        .profile-box {
+            width: 150px;
+            height: 150px;
+            background: #fff;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 4rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.5s;
+        }
+
+        header:hover .profile-box { transform: scale(1.1) rotate(5deg); }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1100px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+
+        h2 {
+            color: var(--primary);
+            border-left: 5px solid var(--secondary);
+            padding-left: 15px;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        /* --- LOGROS INTERACTIVOS --- */
+        .highlight {
+            background: #fdf2f2;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 1px solid #fee2e2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight i {
+            position: absolute;
+            right: -10px;
+            bottom: -10px;
+            font-size: 5rem;
+            color: rgba(178, 31, 31, 0.05);
+        }
+
+        .highlight strong { color: var(--secondary); display: block; margin-bottom: 5px; }
+
+        /* --- TIMELINE --- */
+        .timeline-item {
+            border-left: 2px solid #ddd;
+            padding-left: 25px;
+            padding-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -9px; top: 0;
+            width: 16px; height: 16px;
+            background: var(--accent);
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+
+        .date { font-weight: bold; color: var(--secondary); font-size: 0.9rem; }
+        .job-title { font-weight: 700; font-size: 1.1rem; margin: 4px 0; }
+        .company { color: #666; font-style: italic; margin-bottom: 10px; display: block; }
+
+        /* --- SKILLS --- */
+        .skill-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-tag:hover { background: var(--accent); color: var(--primary); transform: scale(1.1); }
+
+        /* --- CONTACTO --- */
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover { color: var(--secondary); padding-left: 5px; }
+
+        /* --- FORMULARIO DE CONTACTO --- */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 8px rgba(253, 187, 45, 0.3);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 850px) {
+            .container { grid-template-columns: 1fr; margin-top: 20px; }
+            nav { gap: 1rem; font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#estudios">Estudios</a>
+    <a href="#contacto-seccion">Contáctame</a>
+</nav>
+
+<header id="inicio">
+    <div class="profile-box">EM</div>
+    <h1>Ezequiel Martínez</h1>
+    <p>Licenciado en Informática Administrativa</p>
+    <p style="max-width: 600px; margin: 10px auto; font-size: 0.9rem; opacity: 0.9;">
+        Profesional con más de 15 años de experiencia técnica y administrativa. Especializado en la optimización de procesos industriales mediante soluciones de software personalizadas, digitalización de flujos de trabajo y gestión estratégica de equipos de calidad.
+    </p>
+</header>
+
+<div class="container">
+    <aside>
+        <section class="card">
+            <h2>Contacto</h2>
+            <div class="contact-link"><i class="fas fa-map-marker-alt"></i> Tijuana, B.C.</div>
+            <a href="tel:6648741747" class="contact-link"><i class="fas fa-phone"></i> 664.874.1747</a>
+            <a href="tel:6644207596" class="contact-link"><i class="fas fa-phone"></i> 664.420.7596</a>
+            <a href="mailto:ezelow@hotmail.com" class="contact-link"><i class="fas fa-envelope"></i> ezelow@hotmail.com</a>
+            <div class="contact-link"><i class="fas fa-id-card"></i> Cédula: 10388779</div>
+        </section>
+
+        <section class="card">
+            <h2>Habilidades Técnicas</h2>
+            <div class="skill-tag">Arquitectura de BD</div>
+            <div class="skill-tag">SQL / NoSQL</div>
+            <div class="skill-tag">Visual Studio 2005</div>
+            <div class="skill-tag">Sistemas ERP/MES</div>
+            <div class="skill-tag">Infraestructura TI</div>
+            <div class="skill-tag">Seguridad de Redes</div>
+            <div class="skill-tag">Hardware Industrial</div>
+        </section>
+
+        <section class="card">
+            <h2>Habilidades Blandas</h2>
+            <div class="skill-tag">Liderazgo de Equipos</div>
+            <div class="skill-tag">Resolución de Conflictos</div>
+            <div class="skill-tag">Pensamiento Crítico</div>
+            <div class="skill-tag">Adaptabilidad</div>
+            <div class="skill-tag">Comunicación Asertiva</div>
+        </section>
+
+        <section class="card">
+            <h2>Intereses</h2>
+            <p>Content Creator (TuVozDeFe)<br>Viajes y Logística<br>Tecnología Aeroespacial<br>Innovación Digital</p>
+        </section>
+    </aside>
+
+    <main>
+        <section class="card" id="experiencia">
+            <h2>Experiencia Destacada</h2>
+            
+            <div class="timeline-item">
+                <div class="date">2024 - PRESENTE</div>
+                <div class="job-title">Jefe de Personal de Inspectores de Calidad</div>
+                <span class="company">McCain Traffic Supply México (Tijuana, B.C.)</span>
+                <ul>
+                    <li>Liderazgo de un equipo multidisciplinario de inspectores para asegurar el cumplimiento de normativas de calidad en la fabricación de componentes eléctricos.</li>
+                    <li>Supervisión de procesos de auditoría interna y aseguramiento de la integridad de los datos de producción.</li>
+                    <li>Gestión administrativa de personal, incluyendo planes de capacitación y evaluación de desempeño.</li>
+                </ul>
+                
+                <div class="highlight">
+                    <strong><i class="fas fa-leaf"></i> Proyecto: Transformación Digital (Paperless Strategy)</strong>
+                    <p>Diseñé e implementé un ecosistema digital para la gestión documental de planos y especificaciones técnicas. Este programa eliminó el uso de papel en un 90%, aceleró el tiempo de respuesta en un 40% y garantizó que los inspectores trabajaran siempre con la última revisión vigente del plano.</p>
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+
+                <div class="highlight">
+                    <strong><i class="fas fa-database"></i> Desarrollo: Base de Datos de Control de Defectos</strong>
+                    <p>Creación de una base de datos robusta para el registro, monitoreo y análisis de defectos en línea de producción. La herramienta permite generar reportes estadísticos semanales que han servido para identificar cuellos de botella y reducir el scrap en un 15% mensual.</p>
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">2017 - 2019</div>
+                <div class="job-title">Supervisor Operativo y Administrativo</div>
+                <span class="company">Impresión Digital Directa S de RL de CV</span>
+                <ul>
+                    <li>Dirección general de la operación diaria, desde la planeación de la producción hasta la logística de entrega final.</li>
+                    <li>Gestión de la facturación electrónica y cumplimiento fiscal ante el SAT.</li>
+                    <li>Supervisión de la nómina, cuentas por cobrar y relación comercial con proveedores clave.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">2013 - 2017</div>
+                <div class="job-title">Maestro de Informática</div>
+                <span class="company">Escuela Secundaria Sebastián Lerdo de Tejada</span>
+                <ul>
+                    <li>Desarrollo curricular y enseñanza de paquetería Office, navegación segura y fundamentos de programación para estudiantes de nivel secundaria.</li>
+                    <li>Administración y soporte técnico del sistema de control escolar SICEV, optimizando los tiempos de captura de calificaciones.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">2008 - 2011</div>
+                <div class="job-title">Administrador de Sistemas (TI)</div>
+                <span class="company">Administración Soriana S.A. de C.V. (CEDIS)</span>
+                <ul>
+                    <li>Garantizar el 99.9% de disponibilidad de los servidores y redes del Centro de Distribución.</li>
+                    <li>Soporte técnico avanzado a terminales de radiofrecuencia (RF) y sistemas de voz Vocollect.</li>
+                    <li>Mantenimiento preventivo especializado a impresoras Zebra Z4m, HP y Lexmark de alto volumen.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card" id="estudios">
+            <h2>Formación Académica</h2>
+            <div class="timeline-item">
+                <div class="job-title">Licenciatura en Informática Administrativa (Titulado)</div>
+                <span class="company">ITESCO | 2003 – 2007</span>
+                <p>Cédula Profesional No. 10388779</p>
+            </div>
+            <div class="timeline-item">
+                <div class="job-title">Contaduría y Administración (En Curso)</div>
+                <span class="company">UABC | 2019 – Presente</span>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>Formación Complementaria</h2>
+            <ul>
+                <li><strong>Microsoft Visual Studio 2005:</strong> Certificación impartida por pro Net CODECAM.</li>
+                <li><strong>Software Libre:</strong> Diplomado por la Universidad Metropolitana.</li>
+                <li><strong>Auxiliar Contable:</strong> Formación técnica en CECATI No. 72.</li>
+                <li><strong>Mantenimiento de Servidores:</strong> Especialización en equipos de misión crítica.</li>
+            </ul>
+        </section>
+
+        <!-- Nueva sección de Formulario de Contacto -->
+        <section class="card" id="contacto-seccion">
+            <h2>Envíame un mensaje</h2>
+            <p style="margin-bottom: 20px; color: #666; font-size: 0.95rem;">¿Estás interesado en mi perfil? Llena el siguiente formulario y me pondré en contacto contigo lo antes posible.</p>
+            
+            <form action="mailto:ezelow@hotmail.com" method="POST" enctype="text/plain" class="contact-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="Nombre" placeholder="Ej. Juan Pérez" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="empresa">Empresa (Opcional)</label>
+                    <input type="text" id="empresa" name="Empresa" placeholder="Ej. Tech Solutions">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="Correo" placeholder="tu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="Mensaje" rows="5" placeholder="Escribe aquí los detalles de la oferta o consulta..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                </button>
+            </form>
+        </section>
+    </main>
+</div>
+
+<footer style="text-align: center; padding: 2rem; color: #7f8c8d; font-size: 0.8rem;">
+    © 2026 Ezequiel Martínez Antonio | Perfil Profesional Interactivo
+</footer>
+
+</body>
+</html>
+```
